@@ -32,14 +32,6 @@ public:
     explicit FractionalScheme(Config config)
         : config(std::move(config)), n(static_cast<int>(std::ceil(this->config.alpha))) {}
 
-    FractionalScheme(const FractionalScheme &) = default;
-
-    FractionalScheme(FractionalScheme &&) = default;
-
-    FractionalScheme &operator=(const FractionalScheme &) = default;
-
-    FractionalScheme &operator=(FractionalScheme &&) = default;
-
     /**
      * @brief Builds the main spatial diffusion matrix.
      * @return Eigen::MatrixXd The spatial diffusion matrix.
@@ -144,6 +136,55 @@ private:
     Eigen::MatrixXd build_force_secondorderupwind(const std::vector<double> &force) const;
 };
 
+inline Eigen::MatrixXd FractionalScheme::build_diffusion_matrix() const {
+    if (is_alpha_one()) {
+        return build_cauchydiffusion();
+    }
+    return (config.alpha < 1.0) ? build_subdiffusion() : build_superdiffusion();
+}
+
+inline Eigen::MatrixXd FractionalScheme::build_force_matrix(const std::vector<double> &force) const {
+    switch (config.force_scheme) {
+        case ForceSchemeType::SecondOrderCentered:
+            return build_force_secondordercentered(force);
+        case ForceSchemeType::FirstOrderUpwind:
+            return build_force_firstorderupwind(force);
+        case ForceSchemeType::SecondOrderUpwind:
+            return build_force_secondorderupwind(force);
+        default:
+            throw std::logic_error("Unhandled ForceSchemeType enum value");
+    }
+}
+
+inline Eigen::MatrixXd FractionalScheme::build_reset_matrix(const Eigen::Index reset_index) const {
+    const Eigen::Index grid_size = config.get_size();
+    const double reset_rate = config.reset_input.rate * config.dt;
+
+    Eigen::MatrixXd reset_matrix = reset_rate * Eigen::MatrixXd::Identity(grid_size, grid_size);
+    for (Eigen::Index i = 0; i < grid_size; ++i) {
+        reset_matrix(reset_index, i) -= reset_rate;
+    }
+
+    return reset_matrix;
+}
+
+inline Eigen::MatrixXd FractionalScheme::build_step_matrix(const std::vector<double> &force, const Eigen::Index reset_index) const {
+    const Eigen::MatrixXd diffusion_matrix = build_diffusion_matrix();
+    const Eigen::MatrixXd force_matrix = build_force_matrix(force);
+    const Eigen::MatrixXd reset_rate_matrix = build_reset_matrix(reset_index);
+
+    const Eigen::MatrixXd total_operator = diffusion_matrix + force_matrix + reset_rate_matrix;
+
+    const Eigen::Index grid_size = config.get_size();
+    const Eigen::MatrixXd id = Eigen::MatrixXd::Identity(grid_size, grid_size);
+
+    const Eigen::MatrixXd Lhs = id + config.theta * total_operator;
+    const Eigen::MatrixXd Rhs = id - (1.0 - config.theta) * total_operator;
+
+    const Eigen::PartialPivLU<Eigen::MatrixXd> solver(Lhs);
+    return solver.solve(Rhs);
+}
+
 inline std::vector<double> FractionalScheme::get_lambdas() const {
     const Eigen::Index grid_size = config.get_size();
     const int n = static_cast<int>(std::ceil(config.alpha));
@@ -170,13 +211,6 @@ inline double FractionalScheme::calculate_cauchy_omega() const {
     return 2.0 * config.sigma * config.dt / (dx * std::numbers::pi);
 }
 
-inline Eigen::MatrixXd FractionalScheme::build_diffusion_matrix() const {
-    if (is_alpha_one()) {
-        return build_cauchydiffusion();
-    }
-    return (config.alpha < 1.0) ? build_subdiffusion() : build_superdiffusion();
-}
-
 inline Eigen::MatrixXd FractionalScheme::build_subdiffusion() const {
     const Eigen::Index grid_size = config.get_size();
     Eigen::MatrixXd M = Eigen::MatrixXd::Zero(grid_size, grid_size);
@@ -201,7 +235,6 @@ inline Eigen::MatrixXd FractionalScheme::build_superdiffusion() const {
     Eigen::MatrixXd M = Eigen::MatrixXd::Zero(grid_size, grid_size);
 
     const auto [L_omega, R_omega] = calculate_fractional_omegas();
-
     const auto lambdas = get_lambdas();
 
     const double v0 = lambdas[2] - 2.0 * lambdas[1];
@@ -334,47 +367,5 @@ inline Eigen::MatrixXd FractionalScheme::build_force_secondorderupwind(const std
 
     V *= config.dt / config.get_dx();
     return V;
-}
-
-inline Eigen::MatrixXd FractionalScheme::build_force_matrix(const std::vector<double> &force) const {
-    switch (config.force_scheme) {
-        case ForceSchemeType::SecondOrderCentered:
-            return build_force_secondordercentered(force);
-        case ForceSchemeType::FirstOrderUpwind:
-            return build_force_firstorderupwind(force);
-        case ForceSchemeType::SecondOrderUpwind:
-            return build_force_secondorderupwind(force);
-        default:
-            throw std::logic_error("Unhandled ForceSchemeType enum value");
-    }
-}
-
-inline Eigen::MatrixXd FractionalScheme::build_reset_matrix(const Eigen::Index reset_index) const {
-    const Eigen::Index grid_size = config.get_size();
-    const double reset_rate = config.reset_input.rate * config.dt;
-
-    Eigen::MatrixXd reset_matrix = reset_rate * Eigen::MatrixXd::Identity(grid_size, grid_size);
-    for (Eigen::Index i = 0; i < grid_size; ++i) {
-        reset_matrix(reset_index, i) -= reset_rate;
-    }
-
-    return reset_matrix;
-}
-
-inline Eigen::MatrixXd FractionalScheme::build_step_matrix(const std::vector<double> &force, const Eigen::Index reset_index) const {
-    const Eigen::MatrixXd diffusion_matrix = build_diffusion_matrix();
-    const Eigen::MatrixXd force_matrix = build_force_matrix(force);
-    const Eigen::MatrixXd reset_rate_matrix = build_reset_matrix(reset_index);
-
-    const Eigen::MatrixXd total_operator = diffusion_matrix + force_matrix + reset_rate_matrix;
-
-    const Eigen::Index grid_size = config.get_size();
-    const Eigen::MatrixXd id = Eigen::MatrixXd::Identity(grid_size, grid_size);
-
-    const Eigen::MatrixXd Lhs = id + config.theta * total_operator;
-    const Eigen::MatrixXd Rhs = id - (1.0 - config.theta) * total_operator;
-
-    const Eigen::PartialPivLU<Eigen::MatrixXd> solver(Lhs);
-    return solver.solve(Rhs);
 }
 } // namespace Schemer
