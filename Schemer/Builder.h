@@ -67,16 +67,6 @@ private:
     Eigen::Index compute_reset_index(Eigen::Index starting_index) const;
 
 public:
-    Builder() = default;
-
-    Builder(const Builder &) = default;
-
-    Builder &operator=(const Builder &) = default;
-
-    Builder(Builder &&) = default;
-
-    Builder &operator=(Builder &&) = default;
-
     /**
     * @brief getter for config
     * @return Config Inner config struct with current parameters.
@@ -329,6 +319,16 @@ public:
     }
 
     /**
+     * @brief Sets the tolerance for treating the stability parameter (\alpha) as 1.0.
+     * @param value Tolerance value.
+     * @return Builder& Reference to this builder for chaining.
+     */
+    Builder& set_alpha_epsilon(double value) {
+        inner_config.alpha_epsilon = value;
+        return *this;
+    }
+
+    /**
      * @brief Builds and returns a fully configured simulation runner ready to execute.
      * @return Runner Ready-to-run simulation solver object.
      */
@@ -344,22 +344,20 @@ public:
 };
 
 inline void Builder::validate_simple() const {
-    if (inner_config.alpha <= 0.0 || inner_config.alpha >= 2.0) throw std::invalid_argument(
-        "alpha must be in (0, 2)");
+    if (inner_config.alpha_epsilon <= 0) throw std::invalid_argument("alpha_epsilon must be positive");
+
+    if (inner_config.alpha <= 0.0 || inner_config.alpha >= 2.0) throw std::invalid_argument("alpha must be in (0, 2)");
     if (std::abs(inner_config.beta) > 1.0) throw std::invalid_argument("beta must be in [-1, 1]");
     if (inner_config.sigma < 0.0) throw std::invalid_argument("sigma must be non-negative");
     if (inner_config.length <= 0.0) throw std::invalid_argument("length must be positive");
 
     if (inner_config.dt <= 0.0) throw std::invalid_argument("dt must be positive");
     if (inner_config.num_intervals <= 0) throw std::invalid_argument("grid_points must be positive");
-    if (inner_config.theta < 0.0 || inner_config.theta > 1.0) throw
-            std::invalid_argument("theta must be in [0, 1]");
-    if (inner_config.log_interval_percent < 0.0)
-        throw std::invalid_argument(
-            "log interval percent must be non-negative");
+    if (inner_config.theta < 0.0 || inner_config.theta > 1.0) throw std::invalid_argument("theta must be in [0, 1]");
+    if (inner_config.log_interval_percent < 0.0)throw std::invalid_argument("log interval percent must be non-negative");
     if (inner_config.reset_input.rate < 0.0) throw std::invalid_argument("reset input rate must be non-negative");
 
-    if (std::abs(inner_config.alpha - 1) < FractionalScheme::ALPHA_EPSILON && inner_config.beta != 0.0) {
+    if (std::abs(inner_config.alpha - 1) < inner_config.alpha_epsilon && inner_config.beta != 0.0) {
         throw std::invalid_argument("beta != 0.0 not supported for alpha = 1.0");
     }
 

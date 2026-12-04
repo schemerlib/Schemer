@@ -135,6 +135,13 @@ struct Config {
     ValuesInput values_input;
 
     /**
+     * @brief Tolerance for treating the stability parameter (\alpha) as 1.0.
+     *
+     * Values of \alpha within this tolerance of 1.0 are treated as exactly 1.0.
+     */
+    double alpha_epsilon = 1e-8;
+
+    /**
      * @brief Stability parameter (\alpha).
      *
      * Controls the order of the fractional derivative, restricted to (0, 2].
