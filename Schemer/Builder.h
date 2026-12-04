@@ -357,7 +357,7 @@ inline void Builder::validate_simple() const {
     if (inner_config.log_interval_percent < 0.0)throw std::invalid_argument("log interval percent must be non-negative");
     if (inner_config.reset_input.rate < 0.0) throw std::invalid_argument("reset input rate must be non-negative");
 
-    if (std::abs(inner_config.alpha - 1) < FractionalScheme::ALPHA_EPSILON && inner_config.beta != 0.0) {
+    if (std::abs(inner_config.alpha - 1) < inner_config.alpha_epsilon && inner_config.beta != 0.0) {
         throw std::invalid_argument("beta != 0.0 not supported for alpha = 1.0");
     }
 

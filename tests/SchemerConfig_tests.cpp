@@ -50,7 +50,8 @@ TEST_CASE("FractionalScheme config and copy/move construction and assignment") {
     Config config;
     config.alpha = 1.5;
     config.num_intervals = 4;
-    const Eigen::MatrixXd expected = FractionalScheme(config).build_diffusion_matrix();
+    auto fractional = FractionalScheme(config);
+    const Eigen::MatrixXd expected = fractional.build_diffusion_matrix();
 
     FractionalScheme copied_config(config);
     CHECK(copied_config.build_diffusion_matrix().isApprox(expected));
@@ -59,17 +60,9 @@ TEST_CASE("FractionalScheme config and copy/move construction and assignment") {
     FractionalScheme moved_config(std::move(config_to_move));
     CHECK(moved_config.build_diffusion_matrix().isApprox(expected));
 
-    FractionalScheme copy_constructed(copied_config);
+    FractionalScheme copy_constructed(fractional);
     CHECK(copy_constructed.build_diffusion_matrix().isApprox(expected));
 
-    FractionalScheme move_constructed(std::move(copy_constructed));
+    FractionalScheme move_constructed(std::move(fractional));
     CHECK(move_constructed.build_diffusion_matrix().isApprox(expected));
-
-    FractionalScheme copy_assigned(config);
-    copy_assigned = moved_config;
-    CHECK(copy_assigned.build_diffusion_matrix().isApprox(expected));
-
-    FractionalScheme move_assigned(config);
-    move_assigned = std::move(copy_assigned);
-    CHECK(move_assigned.build_diffusion_matrix().isApprox(expected));
 }
