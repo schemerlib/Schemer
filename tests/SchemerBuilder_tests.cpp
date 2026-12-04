@@ -184,6 +184,12 @@ TEST_CASE("Builder validate_parameters") {
         CHECK_THROWS(builder.build());
     }
 
+    SUBCASE("alpha_epsilon negative") {
+        auto builder = get_valid_builder();
+        builder.set_alpha_epsilon(-0.5);
+        CHECK_THROWS_AS(builder.build_setup(), std::invalid_argument);
+    }
+
     SUBCASE("alpha too small") {
         auto builder = get_valid_builder();
         builder.set_alpha(0.0);

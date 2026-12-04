@@ -8,6 +8,7 @@ using namespace Schemer;
 TEST_CASE("Config default values") {
     const Config config;
 
+    CHECK_EQ(config.alpha_epsilon, 1e-8);
     CHECK_EQ(config.alpha, 0.0);
     CHECK_EQ(config.beta, 0.0);
     CHECK_EQ(config.sigma, 1.0);

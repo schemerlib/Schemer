@@ -4,3 +4,6 @@
 # CMake build directories
 cmake-build-*/
 build/
+
+# VS (.vs folder)
+.vs/

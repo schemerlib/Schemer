@@ -24,11 +24,6 @@ namespace Schemer {
  */
 class FractionalScheme {
 public:
-    /**
-     * @brief Small tolerance value used to check if \alpha = 1.
-     */
-    static constexpr double ALPHA_EPSILON = 1e-8;
-
     explicit FractionalScheme(Config config)
         : config(std::move(config)), n(static_cast<int>(std::ceil(this->config.alpha))) {}
 
@@ -65,11 +60,11 @@ public:
     Eigen::MatrixXd build_step_matrix(const std::vector<double> &force, Eigen::Index reset_index) const;
 
 private:
-    Config config;
-    int n;
+    const Config config;
+    const int n;
 
     bool is_alpha_one() const {
-        return std::abs(config.alpha - 1.0) < ALPHA_EPSILON;
+        return std::abs(config.alpha - 1.0) < config.alpha_epsilon;
     }
 
     /**
