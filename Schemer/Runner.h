@@ -154,7 +154,7 @@ inline bool Runner::save_parameters(std::ostream &os) const {
     };
     const auto force_scheme_name = [](const ForceSchemeType type) {
         switch (type) {
-            case ForceSchemeType::SecondOrderCentered: return "SecondOrderCentered";
+            case ForceSchemeType::SecondOrderCentral: return "SecondOrderCentral";
             case ForceSchemeType::FirstOrderUpwind: return "FirstOrderUpwind";
             case ForceSchemeType::SecondOrderUpwind: return "SecondOrderUpwind";
             default: return "Unknown";

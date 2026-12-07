@@ -22,7 +22,7 @@ time steps, and saving results.
 
 - Fractional diffusion with an order parameter `alpha` in `(0, 2)`.
 - Configurable skewness, scale, spatial grid, and time-stepping scheme.
-- Constant or position-dependent forces, with centered and upwind force schemes.
+- Constant or position-dependent forces, with central and upwind force schemes.
 - Optional stochastic resetting.
 - State access and result or simulation-history output.
 
