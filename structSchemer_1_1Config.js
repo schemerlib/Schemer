@@ -4,6 +4,7 @@ var structSchemer_1_1Config =
     [ "get_dx", "structSchemer_1_1Config.html#af041288fdc34fbbdf35e846f5ebffeac", null ],
     [ "get_size", "structSchemer_1_1Config.html#afd575c8aad91d2de35e56e770c466c4d", null ],
     [ "alpha", "structSchemer_1_1Config.html#adf2e3d4521b0cf3812ea409b9bc35156", null ],
+    [ "alpha_epsilon", "structSchemer_1_1Config.html#aa4fff3214575939e9cb3fe05525910a8", null ],
     [ "beta", "structSchemer_1_1Config.html#ae3dc8576eb0c2cb21c480c93bd4bea9a", null ],
     [ "delimiter", "structSchemer_1_1Config.html#a679b378227c5e4621018584fdf837657", null ],
     [ "dt", "structSchemer_1_1Config.html#ad88b0baa7330a5e185fbec660849a608", null ],

@@ -161,6 +161,8 @@ std::string&#160;</td><td class="memItemRight"><b>log_file_path</b> = &quot;sche
 <tr class="memitem:aa25edbd00fc2ab3bdcb30664ef9566a2" id="r_aa25edbd00fc2ab3bdcb30664ef9566a2"><td class="memItemLeft"><a id="aa25edbd00fc2ab3bdcb30664ef9566a2" name="aa25edbd00fc2ab3bdcb30664ef9566a2"></a>
 <a class="el" href="structSchemer_1_1ValuesInput.html">ValuesInput</a>&#160;</td><td class="memItemRight"><b>values_input</b></td></tr>
 <tr class="memdesc:aa25edbd00fc2ab3bdcb30664ef9566a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration for initial grid values. <br /></td></tr>
+<tr class="memitem:aa4fff3214575939e9cb3fe05525910a8" id="r_aa4fff3214575939e9cb3fe05525910a8"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aa4fff3214575939e9cb3fe05525910a8">alpha_epsilon</a> = 1e-8</td></tr>
+<tr class="memdesc:aa4fff3214575939e9cb3fe05525910a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tolerance for treating the stability parameter (\alpha) as 1.0.  <br /></td></tr>
 <tr class="memitem:adf2e3d4521b0cf3812ea409b9bc35156" id="r_adf2e3d4521b0cf3812ea409b9bc35156"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#adf2e3d4521b0cf3812ea409b9bc35156">alpha</a> = 0.0</td></tr>
 <tr class="memdesc:adf2e3d4521b0cf3812ea409b9bc35156"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stability parameter (\alpha).  <br /></td></tr>
 <tr class="memitem:ae3dc8576eb0c2cb21c480c93bd4bea9a" id="r_ae3dc8576eb0c2cb21c480c93bd4bea9a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae3dc8576eb0c2cb21c480c93bd4bea9a">beta</a> = 0.0</td></tr>
@@ -290,6 +292,23 @@ double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
 
 <p>Stability parameter (\alpha). </p>
 <p>Controls the order of the fractional derivative, restricted to (0, 2]. A value of 2.0 gives standard Gaussian diffusion. Values less than 2.0 produce superdiffusion (Lévy flights) with heavy tails, making long jumps more likely. </p>
+
+</div>
+</div>
+<a id="aa4fff3214575939e9cb3fe05525910a8" name="aa4fff3214575939e9cb3fe05525910a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4fff3214575939e9cb3fe05525910a8">&#9670;&#160;</a></span>alpha_epsilon</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Schemer::Config::alpha_epsilon = 1e-8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tolerance for treating the stability parameter (\alpha) as 1.0. </p>
+<p>Values of \alpha within this tolerance of 1.0 are treated as exactly 1.0. </p>
 
 </div>
 </div>

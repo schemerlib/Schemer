@@ -4,6 +4,7 @@ var classSchemer_1_1Builder =
     [ "build_setup", "classSchemer_1_1Builder.html#adbcf8f294ccbc8dbd541013913f90a08", null ],
     [ "get_config", "classSchemer_1_1Builder.html#a6600ce80ce3fc946e3cc9f6558c84a4c", null ],
     [ "set_alpha", "classSchemer_1_1Builder.html#ab12e90dae347c5f96efbb0b611841a5b", null ],
+    [ "set_alpha_epsilon", "classSchemer_1_1Builder.html#a34bc82933b5500d798bcdbe2fdbe0a56", null ],
     [ "set_beta", "classSchemer_1_1Builder.html#ae814fba27970e4910da3a0920b6aecf7", null ],
     [ "set_config", "classSchemer_1_1Builder.html#a4ddbeffe6fdc6018a00efda8d2e68823", null ],
     [ "set_delimiter", "classSchemer_1_1Builder.html#a6c31e9bfbd22dced6e4d54faf7867a6d", null ],
