@@ -143,10 +143,10 @@ TEST_CASE("Builder build_setup evaluates force at configured coordinates") {
 
 TEST_CASE("Builder applies the configured force scheme") {
     const std::vector<double> force_values{-1.0, 0.0, 1.0, 2.0, 3.0};
-    Builder centered_builder = get_valid_builder();
-    centered_builder
+    Builder central_builder = get_valid_builder();
+    central_builder
             .set_force(force_values)
-            .set_force_scheme(ForceSchemeType::SecondOrderCentered);
+            .set_force_scheme(ForceSchemeType::SecondOrderCentral);
 
     Builder upwind_builder = get_valid_builder();
     upwind_builder
@@ -158,16 +158,16 @@ TEST_CASE("Builder applies the configured force scheme") {
             .set_force(force_values)
             .set_force_scheme(ForceSchemeType::SecondOrderUpwind);
 
-    const Setup centered_setup = centered_builder.build_setup();
+    const Setup central_setup = central_builder.build_setup();
     const Setup upwind_setup = upwind_builder.build_setup();
     const Setup upwind2_setup = upwind2_builder.build_setup();
 
-    CHECK_EQ(centered_setup.config.force_scheme, ForceSchemeType::SecondOrderCentered);
+    CHECK_EQ(central_setup.config.force_scheme, ForceSchemeType::SecondOrderCentral);
     CHECK_EQ(upwind_setup.config.force_scheme, ForceSchemeType::FirstOrderUpwind);
     CHECK_EQ(upwind2_setup.config.force_scheme, ForceSchemeType::SecondOrderUpwind);
 
-    CHECK_GT((centered_setup.step_matrix - upwind_setup.step_matrix).norm(), 0.0);
-    CHECK_GT((centered_setup.step_matrix - upwind2_setup.step_matrix).norm(), 0.0);
+    CHECK_GT((central_setup.step_matrix - upwind_setup.step_matrix).norm(), 0.0);
+    CHECK_GT((central_setup.step_matrix - upwind2_setup.step_matrix).norm(), 0.0);
 }
 
 TEST_CASE("Builder configures progress log file path") {

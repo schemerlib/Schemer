@@ -18,7 +18,7 @@ namespace Schemer {
  * @brief Configuration for the force scheme used for building the force matrix.
  */
 enum struct ForceSchemeType {
-    SecondOrderCentered,
+    SecondOrderCentral,
     FirstOrderUpwind,
     SecondOrderUpwind
 };
@@ -135,14 +135,14 @@ struct Config {
     ValuesInput values_input;
 
     /**
-     * @brief Tolerance for treating the stability parameter (\alpha) as 1.0.
+     * @brief Tolerance for treating the stability parameter (alpha) as 1.0.
      *
-     * Values of \alpha within this tolerance of 1.0 are treated as exactly 1.0.
+     * Values of alpha within this tolerance of 1.0 are treated as exactly 1.0.
      */
     double alpha_epsilon = 1e-8;
 
     /**
-     * @brief Stability parameter (\alpha).
+     * @brief Stability parameter (alpha).
      *
      * Controls the order of the fractional derivative, restricted to (0, 2].
      * A value of 2.0 gives standard Gaussian diffusion. Values less than 2.0
@@ -152,7 +152,7 @@ struct Config {
     double alpha = 0.0;
 
     /**
-     * @brief Skewness parameter (\beta).
+     * @brief Skewness parameter (beta).
      *
      * Controls the left-right bias of the diffusion, restricted to [-1, 1].
      * A value of 0 gives a balanced, symmetric spread, negative values lean left,
@@ -161,7 +161,7 @@ struct Config {
     double beta = 0.0;
 
     /**
-     * @brief Scale parameter (\sigma).
+     * @brief Scale parameter (sigma).
      *
      * Controls the overall spread or width of the distribution. Must be positive (> 0).
      */
@@ -175,14 +175,14 @@ struct Config {
     double length = 40.0;
 
     /**
-     * @brief Time step size (\Delta t).
+     * @brief Time step size (dt).
      *
      * The duration of a single step forward in time for numerical integration.
      */
     double dt = 0.001;
 
     /**
-     * @brief Time stepping method (\theta).
+     * @brief Time stepping method (theta).
      */
     double theta = 0.5;
 
@@ -201,10 +201,10 @@ struct Config {
     Eigen::Index num_intervals = 1000;
 
     /// Chosen force matrix calculation scheme.
-    ForceSchemeType force_scheme = ForceSchemeType::SecondOrderCentered;
+    ForceSchemeType force_scheme = ForceSchemeType::SecondOrderCentral;
 
     /**
-     * @brief Calculates uniform grid step size (\Delta x).
+     * @brief Calculates uniform grid step size (dx).
      * @return double Grid step size.
      */
     constexpr double get_dx() const noexcept {

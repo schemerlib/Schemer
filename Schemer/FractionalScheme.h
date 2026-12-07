@@ -68,7 +68,7 @@ private:
     }
 
     /**
-     * @brief Calculates fractional weight coefficients (\lambda_k^{(\alpha)}).
+     * @brief Calculates fractional weight coefficients.
      * @return std::vector<double> List of calculated weights.
      */
     std::vector<double> get_lambdas() const;
@@ -92,39 +92,39 @@ private:
     double calculate_cauchy_omega() const;
 
     /**
-     * @brief Builds the diffusion matrix for 0 < \alpha < 1.
-     * @return Eigen::MatrixXd Diffusion matrix for \alpha < 1.
+     * @brief Builds the diffusion matrix for 0 < alpha < 1.
+     * @return Eigen::MatrixXd Diffusion matrix for alpha < 1.
      */
     Eigen::MatrixXd build_subdiffusion() const;
 
     /**
-     * @brief Builds the diffusion matrix for \alpha = 1.
-     * @return Eigen::MatrixXd Diffusion matrix for \alpha = 1.
+     * @brief Builds the diffusion matrix for alpha = 1.
+     * @return Eigen::MatrixXd Diffusion matrix for alpha = 1.
      */
     Eigen::MatrixXd build_superdiffusion() const;
 
     /**
-     * @brief Builds the diffusion matrix for 1 < \alpha \le 2.
-     * @return Eigen::MatrixXd Diffusion matrix for \alpha > 1.
+     * @brief Builds the diffusion matrix for 1 < alpha <= 2.
+     * @return Eigen::MatrixXd Diffusion matrix for alpha > 1.
      */
     Eigen::MatrixXd build_cauchydiffusion() const;
 
     /**
-     * @brief Builds the force matrix for a variable force across grid points using second order centered scheme.
+     * @brief Builds the force matrix for a variable force across grid points using second-order central scheme.
      * @param force Force value at each grid point.
      * @return Eigen::MatrixXd Variable force matrix.
      */
-    Eigen::MatrixXd build_force_secondordercentered(const std::vector<double> &force) const;
+    Eigen::MatrixXd build_force_secondordercentral(const std::vector<double> &force) const;
 
     /**
-     * @brief Builds the force matrix for a variable force across grid points using first order upwind scheme.
+     * @brief Builds the force matrix for a variable force across grid points using first-order upwind scheme.
      * @param force Force value at each grid point.
      * @return Eigen::MatrixXd Variable force matrix.
      */
     Eigen::MatrixXd build_force_firstorderupwind(const std::vector<double> &force) const;
 
     /**
-     * @brief Builds the force matrix for a variable force across grid points using second order upwind scheme.
+     * @brief Builds the force matrix for a variable force across grid points using second-order upwind scheme.
      * @param force Force value at each grid point.
      * @return Eigen::MatrixXd Variable force matrix.
      */
@@ -140,8 +140,8 @@ inline Eigen::MatrixXd FractionalScheme::build_diffusion_matrix() const {
 
 inline Eigen::MatrixXd FractionalScheme::build_force_matrix(const std::vector<double> &force) const {
     switch (config.force_scheme) {
-        case ForceSchemeType::SecondOrderCentered:
-            return build_force_secondordercentered(force);
+        case ForceSchemeType::SecondOrderCentral:
+            return build_force_secondordercentral(force);
         case ForceSchemeType::FirstOrderUpwind:
             return build_force_firstorderupwind(force);
         case ForceSchemeType::SecondOrderUpwind:
@@ -268,7 +268,7 @@ inline Eigen::MatrixXd FractionalScheme::build_cauchydiffusion() const {
     return M;
 }
 
-inline Eigen::MatrixXd FractionalScheme::build_force_secondordercentered(const std::vector<double> &force) const {
+inline Eigen::MatrixXd FractionalScheme::build_force_secondordercentral(const std::vector<double> &force) const {
     const Eigen::Index grid_size = config.get_size();
     Eigen::MatrixXd V = Eigen::MatrixXd::Zero(grid_size, grid_size);
 

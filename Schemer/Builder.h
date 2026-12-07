@@ -86,8 +86,8 @@ public:
     }
 
     /**
-     * @brief Sets stability parameter \alpha \in (0, 2).
-     * @param value Parameter value (\alpha = 2.0 gives standard Gaussian diffusion).
+     * @brief Sets stability parameter alpha in (0, 2).
+     * @param value Parameter value (alpha = 2.0 gives standard Gaussian diffusion).
      * @return Builder& Reference to this builder for chaining.
      */
     Builder &set_alpha(double value) {
@@ -96,7 +96,7 @@ public:
     }
 
     /**
-     * @brief Sets skewness parameter \beta \in [-1, 1].
+     * @brief Sets skewness parameter beta in [-1, 1].
      * @param value Parameter value (0 gives symmetric spread, negative leans left, positive leans right).
      * @return Builder& Reference to this builder for chaining.
      */
@@ -106,7 +106,7 @@ public:
     }
 
     /**
-     * @brief Sets scale parameter \sigma > 0.
+     * @brief Sets scale parameter sigma > 0.
      * @param value Spread/dispersion factor of the diffusion profile.
      * @return Builder& Reference to this builder for chaining.
      */
@@ -175,7 +175,7 @@ public:
     }
 
     /**
-     * @brief Sets time step size (\Delta t).
+     * @brief Sets time step size (dt).
      * @param value Duration of a single step forward in time.
      * @return Builder& Reference to this builder for chaining.
      */
@@ -195,7 +195,7 @@ public:
     }
 
     /**
-     * @brief Sets time integration scheme parameter \theta.
+     * @brief Sets time integration scheme parameter theta.
      * @param value Value weighting scheme (0.0 explicit, 0.5 semi-implicit, 1.0 implicit).
      * @return Builder& Reference to this builder for chaining.
      */
@@ -319,7 +319,7 @@ public:
     }
 
     /**
-     * @brief Sets the tolerance for treating the stability parameter (\alpha) as 1.0.
+     * @brief Sets the tolerance for treating the stability parameter (alpha) as 1.0.
      * @param value Tolerance value.
      * @return Builder& Reference to this builder for chaining.
      */
