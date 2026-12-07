@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structSchemer_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af041288fdc34fbbdf35e846f5ebffeac" id="r_af041288fdc34fbbdf35e846f5ebffeac"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#af041288fdc34fbbdf35e846f5ebffeac">get_dx</a> () const noexcept</td></tr>
-<tr class="memdesc:af041288fdc34fbbdf35e846f5ebffeac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates uniform grid step size (\Delta x).  <br /></td></tr>
+<tr class="memdesc:af041288fdc34fbbdf35e846f5ebffeac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates uniform grid step size (dx).  <br /></td></tr>
 <tr class="memitem:afd575c8aad91d2de35e56e770c466c4d" id="r_afd575c8aad91d2de35e56e770c466c4d"><td class="memItemLeft">constexpr Eigen::Index&#160;</td><td class="memItemRight"><a class="el" href="#afd575c8aad91d2de35e56e770c466c4d">get_size</a> () const noexcept</td></tr>
 <tr class="memdesc:afd575c8aad91d2de35e56e770c466c4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the total number of grid points (N + 1).  <br /></td></tr>
 <tr class="memitem:a7f778e2635a3770f5d8656320bc51ebf" id="r_a7f778e2635a3770f5d8656320bc51ebf"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7f778e2635a3770f5d8656320bc51ebf">get_coordinates</a> (const Eigen::Index starting_index) const</td></tr>
@@ -162,26 +162,26 @@ std::string&#160;</td><td class="memItemRight"><b>log_file_path</b> = &quot;sche
 <a class="el" href="structSchemer_1_1ValuesInput.html">ValuesInput</a>&#160;</td><td class="memItemRight"><b>values_input</b></td></tr>
 <tr class="memdesc:aa25edbd00fc2ab3bdcb30664ef9566a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration for initial grid values. <br /></td></tr>
 <tr class="memitem:aa4fff3214575939e9cb3fe05525910a8" id="r_aa4fff3214575939e9cb3fe05525910a8"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aa4fff3214575939e9cb3fe05525910a8">alpha_epsilon</a> = 1e-8</td></tr>
-<tr class="memdesc:aa4fff3214575939e9cb3fe05525910a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tolerance for treating the stability parameter (\alpha) as 1.0.  <br /></td></tr>
+<tr class="memdesc:aa4fff3214575939e9cb3fe05525910a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tolerance for treating the stability parameter (alpha) as 1.0.  <br /></td></tr>
 <tr class="memitem:adf2e3d4521b0cf3812ea409b9bc35156" id="r_adf2e3d4521b0cf3812ea409b9bc35156"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#adf2e3d4521b0cf3812ea409b9bc35156">alpha</a> = 0.0</td></tr>
-<tr class="memdesc:adf2e3d4521b0cf3812ea409b9bc35156"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stability parameter (\alpha).  <br /></td></tr>
+<tr class="memdesc:adf2e3d4521b0cf3812ea409b9bc35156"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stability parameter (alpha).  <br /></td></tr>
 <tr class="memitem:ae3dc8576eb0c2cb21c480c93bd4bea9a" id="r_ae3dc8576eb0c2cb21c480c93bd4bea9a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae3dc8576eb0c2cb21c480c93bd4bea9a">beta</a> = 0.0</td></tr>
-<tr class="memdesc:ae3dc8576eb0c2cb21c480c93bd4bea9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skewness parameter (\beta).  <br /></td></tr>
+<tr class="memdesc:ae3dc8576eb0c2cb21c480c93bd4bea9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skewness parameter (beta).  <br /></td></tr>
 <tr class="memitem:a93786711f491043c5745b28b6253fb2a" id="r_a93786711f491043c5745b28b6253fb2a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a93786711f491043c5745b28b6253fb2a">sigma</a> = 1.0</td></tr>
-<tr class="memdesc:a93786711f491043c5745b28b6253fb2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale parameter (\sigma).  <br /></td></tr>
+<tr class="memdesc:a93786711f491043c5745b28b6253fb2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale parameter (sigma).  <br /></td></tr>
 <tr class="memitem:af02d0bbbba6d6006629e1315713002a7" id="r_af02d0bbbba6d6006629e1315713002a7"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af02d0bbbba6d6006629e1315713002a7">length</a> = 40.0</td></tr>
 <tr class="memdesc:af02d0bbbba6d6006629e1315713002a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of the 1D spatial domain.  <br /></td></tr>
 <tr class="memitem:ad88b0baa7330a5e185fbec660849a608" id="r_ad88b0baa7330a5e185fbec660849a608"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ad88b0baa7330a5e185fbec660849a608">dt</a> = 0.001</td></tr>
-<tr class="memdesc:ad88b0baa7330a5e185fbec660849a608"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time step size (\Delta t).  <br /></td></tr>
+<tr class="memdesc:ad88b0baa7330a5e185fbec660849a608"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time step size (dt).  <br /></td></tr>
 <tr class="memitem:a377ade30cf3c4c561941726c2607e897" id="r_a377ade30cf3c4c561941726c2607e897"><td class="memItemLeft"><a id="a377ade30cf3c4c561941726c2607e897" name="a377ade30cf3c4c561941726c2607e897"></a>
 double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
-<tr class="memdesc:a377ade30cf3c4c561941726c2607e897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time stepping method (\theta). <br /></td></tr>
+<tr class="memdesc:a377ade30cf3c4c561941726c2607e897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time stepping method (theta). <br /></td></tr>
 <tr class="memitem:a0f2b3149f3f7267a2f8cd9a9f5ec6fb3" id="r_a0f2b3149f3f7267a2f8cd9a9f5ec6fb3"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a0f2b3149f3f7267a2f8cd9a9f5ec6fb3">log_interval_percent</a> = 0.0</td></tr>
 <tr class="memdesc:a0f2b3149f3f7267a2f8cd9a9f5ec6fb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log progress percentage.  <br /></td></tr>
 <tr class="memitem:a8bde45411d4b139eac3634aea380f4ae" id="r_a8bde45411d4b139eac3634aea380f4ae"><td class="memItemLeft">Eigen::Index&#160;</td><td class="memItemRight"><a class="el" href="#a8bde45411d4b139eac3634aea380f4ae">num_intervals</a> = 1000</td></tr>
 <tr class="memdesc:a8bde45411d4b139eac3634aea380f4ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of grid intervals (N).  <br /></td></tr>
 <tr class="memitem:a62bc6125c794fbfaf5d80ecc780bcd21" id="r_a62bc6125c794fbfaf5d80ecc780bcd21"><td class="memItemLeft"><a id="a62bc6125c794fbfaf5d80ecc780bcd21" name="a62bc6125c794fbfaf5d80ecc780bcd21"></a>
-<a class="el" href="structForceSchemeType.html">ForceSchemeType</a>&#160;</td><td class="memItemRight"><b>force_scheme</b> = ForceSchemeType::SecondOrderCentered</td></tr>
+<a class="el" href="structForceSchemeType.html">ForceSchemeType</a>&#160;</td><td class="memItemRight"><b>force_scheme</b> = ForceSchemeType::SecondOrderCentral</td></tr>
 <tr class="memdesc:a62bc6125c794fbfaf5d80ecc780bcd21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chosen force matrix calculation scheme. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -244,7 +244,7 @@ double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Calculates uniform grid step size (\Delta x). </p>
+<p>Calculates uniform grid step size (dx). </p>
 <dl class="section return"><dt>Returns</dt><dd>double Grid step size. </dd></dl>
 
 </div>
@@ -290,7 +290,7 @@ double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Stability parameter (\alpha). </p>
+<p>Stability parameter (alpha). </p>
 <p>Controls the order of the fractional derivative, restricted to (0, 2]. A value of 2.0 gives standard Gaussian diffusion. Values less than 2.0 produce superdiffusion (Lévy flights) with heavy tails, making long jumps more likely. </p>
 
 </div>
@@ -307,8 +307,8 @@ double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Tolerance for treating the stability parameter (\alpha) as 1.0. </p>
-<p>Values of \alpha within this tolerance of 1.0 are treated as exactly 1.0. </p>
+<p>Tolerance for treating the stability parameter (alpha) as 1.0. </p>
+<p>Values of alpha within this tolerance of 1.0 are treated as exactly 1.0. </p>
 
 </div>
 </div>
@@ -324,7 +324,7 @@ double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Skewness parameter (\beta). </p>
+<p>Skewness parameter (beta). </p>
 <p>Controls the left-right bias of the diffusion, restricted to [-1, 1]. A value of 0 gives a balanced, symmetric spread, negative values lean left, and positive values lean right. </p>
 
 </div>
@@ -358,7 +358,7 @@ double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Time step size (\Delta t). </p>
+<p>Time step size (dt). </p>
 <p>The duration of a single step forward in time for numerical integration. </p>
 
 </div>
@@ -426,7 +426,7 @@ double&#160;</td><td class="memItemRight"><b>theta</b> = 0.5</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Scale parameter (\sigma). </p>
+<p>Scale parameter (sigma). </p>
 <p>Controls the overall spread or width of the distribution. Must be positive (&gt; 0). </p>
 
 </div>
