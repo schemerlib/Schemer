@@ -117,8 +117,7 @@ interval to `0.0` to disable it.
   diffusion.
 - `set_length()`, `set_num_intervals()`, and `set_dt()` configure the spatial
   grid and time step.
-- `set_drift()` applies a constant force. The `set_force()` overloads accept a
-  force function or a vector with one value per grid point.
+- `set_force()` applies a force on the grid.
 - `set_initial_conditions()` accepts custom initial values.
 - `set_reset_rate()` and the reset-index methods configure stochastic resetting.
 - `set_theta()` selects the time-stepping scheme; `0.0` is explicit, `0.5` is
